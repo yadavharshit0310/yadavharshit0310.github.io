@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="whiteprint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshit Yadav, agentic AI for architecture, engineering and construction</title>
+  <meta name="description" content="Harshit Yadav is a PhD student at Virginia Tech building AI agents that read construction and facility documents and answer with the page they came from.">
+  <meta property="og:title" content="Harshit Yadav, agentic AI for AEC">
+  <meta property="og:description" content="PhD research at Virginia Tech on AI agents that read specs, drawings and O&amp;M manuals.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yadavharshit0310.github.io/">
+  <meta property="og:image" content="https://yadavharshit0310.github.io/assets/images/headshot.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    try { var t = localStorage.getItem('hy-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#cover">Harshit Yadav</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#ask">Ask this site</a>
+    <a href="#projects">Projects</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#schedule">Experience</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="topbar-tools">
+    <button class="tool" id="theme-toggle" type="button" aria-pressed="false" title="Switch between whiteprint and blueprint">
+      <span class="tool-label">Blueprint</span>
+    </button>
+    <button class="tool" id="index-open" type="button" title="Open the sheet index (Ctrl K)">
+      <span class="tool-label">Sheet index</span><kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ A-001 COVER ============ -->
+<section class="sheet cover" id="cover" data-sheet="A-001" data-title="Cover">
+  <div class="cover-grid">
+    <div class="cover-text">
+      <h1 class="name">Harshit<br>Yadav</h1>
+      <p class="lede">I build AI agents that read a building’s documents, from specs and drawings to O&amp;M manuals, and answer questions with the page the answer came from.</p>
+      <p>I’m a first-year PhD student in Environmental Design &amp; Planning at <strong>Virginia Tech</strong>, advised by Dr. Ashit Harode. I came to AI through civil engineering: a B.Tech in Civil, an M.Tech in Environmental Engineering, an M.S. in Data Analytics from Clark University, and five years building data pipelines, dashboards and LLM tools in industry.</p>
+      <p class="objective"><span class="objective-label">What I’m working toward</span> After my PhD I want to lead applied research that puts trustworthy AI agents to work on real projects, in a university lab or a construction-technology R&amp;D team. Right now I’m looking for internships and industry partners who want to pilot these tools on real project data.</p>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="#ask">Ask this site a question</a>
+        <a class="btn" href="files/Harshit_Yadav_CV.pdf" download>Download CV (PDF)</a>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <div class="portrait-frame">
+        <img src="assets/images/headshot.jpg" alt="Portrait of Harshit Yadav" width="240" height="240" onerror="this.remove()">
+        <span class="monogram" aria-hidden="true">HY</span>
+      </div>
+      <figcaption>
+        <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">A-001</text></svg>
+        <span>Blacksburg, Virginia</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Interactive building → knowledge graph -->
+  <div class="plate" id="plate">
+    <div class="plate-head">
+      <div>
+        <h2 class="plate-title">From building drawing to knowledge graph</h2>
+        <p class="plate-sub">Illustrative model from my facility-management research. Pick any element, then switch views.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="View">
+        <button type="button" data-view="drawing" aria-pressed="true">Drawing</button>
+        <button type="button" data-view="graph" aria-pressed="false">Knowledge graph</button>
+      </div>
+    </div>
+    <div class="plate-body">
+      <div class="svg-scroll">
+      <svg id="building" viewBox="0 0 900 440" role="img" aria-labelledby="bldg-title">
+        <title id="bldg-title">Elevation of a three-storey campus building whose equipment can be selected and viewed as a knowledge graph</title>
+        <g id="drawing">
+          <!-- grid lines & bubbles -->
+          <g class="gridlines">
+            <line x1="130" y1="40" x2="130" y2="395"/><line x1="290" y1="40" x2="290" y2="395"/>
+            <line x1="450" y1="40" x2="450" y2="395"/><line x1="610" y1="40" x2="610" y2="395"/>
+            <line x1="770" y1="40" x2="770" y2="395"/>
+          </g>
+          <g class="gridbubbles">
+            <circle cx="130" cy="28" r="12"/><text x="130" y="32">A</text>
+            <circle cx="290" cy="28" r="12"/><text x="290" y="32">B</text>
+            <circle cx="450" cy="28" r="12"/><text x="450" y="32">C</text>
+            <circle cx="610" cy="28" r="12"/><text x="610" y="32">D</text>
+            <circle cx="770" cy="28" r="12"/><text x="770" y="32">E</text>
+          </g>
+          <!-- shell -->
+          <g class="heavy draw">
+            <line x1="60" y1="380" x2="840" y2="380"/>
+            <polyline points="130,380 130,100 770,100 770,380"/>
+          </g>
+          <g class="medium draw">
+            <line x1="130" y1="290" x2="770" y2="290"/>
+            <line x1="130" y1="200" x2="770" y2="200"/>
+            <polyline points="120,100 120,88 780,88 780,100"/>
+          </g>
+          <!-- windows -->
+          <g class="thin draw windows">
+            <rect x="300" y="222" width="44" height="50"/><rect x="360" y="222" width="44" height="50"/>
+            <rect x="496" y="222" width="44" height="50"/><rect x="556" y="222" width="44" height="50"/>
+            <rect x="300" y="132" width="44" height="50"/><rect x="360" y="132" width="44" height="50"/>
+            <rect x="496" y="132" width="44" height="50"/><rect x="556" y="132" width="44" height="50"/>
+            <rect x="300" y="312" width="44" height="50"/><rect x="556" y="312" width="44" height="50"/>
+          </g>
+          <!-- level markers -->
+          <g class="levels">
+            <path d="M790 380 l10 -8 l10 8 z"/><text x="818" y="384">Level 1</text>
+            <path d="M790 290 l10 -8 l10 8 z"/><text x="818" y="294">Level 2</text>
+            <path d="M790 200 l10 -8 l10 8 z"/><text x="818" y="204">Level 3</text>
+            <path d="M790 100 l10 -8 l10 8 z"/><text x="818" y="104">Roof</text>
+          </g>
+          <!-- dimension -->
+          <g class="dim">
+            <line x1="130" y1="410" x2="770" y2="410"/>
+            <line x1="125" y1="415" x2="135" y2="405"/><line x1="765" y1="415" x2="775" y2="405"/>
+            <text x="450" y="428">Illustrative elevation, not to scale</text>
+          </g>
+        </g>
+
+        <!-- selectable elements -->
+        <g id="elements">
+          <g class="el" data-id="ahu" tabindex="0" role="button" aria-label="AHU-1, air handling unit">
+            <rect x="560" y="52" width="120" height="36"/><line x1="580" y1="52" x2="580" y2="88"/><line x1="660" y1="52" x2="660" y2="88"/>
+            <circle cx="620" cy="70" r="10"/>
+          </g>
+          <g class="el" data-id="pump" tabindex="0" role="button" aria-label="P-1, chilled water pump">
+            <rect x="150" y="320" width="90" height="56" class="hidden-line"/>
+            <circle cx="182" cy="352" r="16"/><path d="M182 336 l14 16 l-14 16"/><line x1="198" y1="352" x2="232" y2="352"/>
+          </g>
+          <g class="el" data-id="panel" tabindex="0" role="button" aria-label="EP-1, electrical panel">
+            <rect x="700" y="318" width="34" height="50"/><path d="M712 330 l8 0 l-6 12 l10 0 l-12 18 l4 -14 l-8 0 z"/>
+          </g>
+          <g class="el" data-id="door" tabindex="0" role="button" aria-label="Door 101, main entrance">
+            <rect x="412" y="310" width="76" height="70"/><line x1="450" y1="310" x2="450" y2="380"/>
+            <path d="M412 380 a38 38 0 0 1 38 -38" class="hidden-line"/>
+          </g>
+          <g class="el" data-id="stair" tabindex="0" role="button" aria-label="Stair 1">
+            <rect x="626" y="110" width="58" height="268" class="hidden-line"/>
+            <polyline points="630,372 630,360 642,360 642,348 654,348 654,336 666,336 666,324 678,324"/>
+            <polyline points="630,282 630,270 642,270 642,258 654,258 654,246 666,246 666,234 678,234"/>
+          </g>
+          <g class="el" data-id="vav" tabindex="0" role="button" aria-label="VAV-2, terminal unit on Level 2">
+            <rect x="420" y="208" width="54" height="16"/><line x1="474" y1="216" x2="490" y2="216"/>
+          </g>
+        </g>
+
+        <!-- knowledge graph layer -->
+        <g id="graph" aria-hidden="true">
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </g>
+        <!-- callout tag -->
+        <g id="tag" class="tag" opacity="0"><rect rx="3"/><text></text></g>
+      </svg>
+      </div>
+
+      <aside class="inspector" id="inspector" aria-live="polite">
+        <p class="insp-empty">Select a piece of equipment in the drawing. You’ll see how it is connected and the kind of question an agent can answer by following those connections.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ R-101 RESEARCH ============ -->
+<section class="sheet" id="research" data-sheet="R-101" data-title="Research">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">R-101</text></svg>
+    <div><h2>Research</h2><p class="sheet-note">Agentic AI for architecture, engineering and construction</p></div>
+  </header>
+
+  <div class="two-col">
+    <div class="prose">
+      <p class="lede-sm">Construction runs on documents. A single building produces thousands of pages of specifications, submittals, RFIs, drawings and operation and maintenance manuals, and the people who need an answer from them usually don’t have time to search.</p>
+      <p>My research asks how AI agents, language models that can plan, use tools and act across a workflow, can read those documents the way a project team does: including the tables, charts and drawings, not just the text layer. And because a wrong answer on a jobsite is expensive, every answer has to point back to the page it came from.</p>
+      <h3>Questions I’m working on</h3>
+      <ul class="ticks">
+        <li>How can AI reliably read the tables, schedules and charts inside construction documents?</li>
+        <li>How do we measure whether a retrieval system’s answer is accurate and grounded in the source?</li>
+        <li>Which AEC tasks are agents ready for today: RFI and submittal triage, spec-compliance checks, schedule-risk forecasting, field-report summaries or safety analytics?</li>
+        <li>Can a building model become a knowledge graph that an agent reasons over for facility management?</li>
+      </ul>
+    </div>
+
+    <div class="current">
+      <h3 class="col-title">Current work</h3>
+      <article class="work rev">
+        <span class="rev-tag" title="Active">△</span>
+        <h4>Document intelligence for facility management</h4>
+        <p>Helping building teams get answers from large operation and maintenance documents, with every answer pointing back to its source page.</p>
+      </article>
+      <article class="work rev">
+        <span class="rev-tag" title="Active">△</span>
+        <h4>BIM to knowledge graph for facility management</h4>
+        <p>A proof of concept that turns a building information model into a graph of equipment, spaces and systems that an agent can query. The drawing at the top of this page is a simplified version.</p>
+      </article>
+      <article class="work rev">
+        <span class="rev-tag" title="Active">△</span>
+        <h4>Systematic literature review</h4>
+        <p>Mapping how agentic AI is being studied and used across the construction industry, and where the gaps are.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="two-col pubs-row">
+    <div>
+      <h3 class="col-title">Publications and presentations</h3>
+      <ul class="pubs">
+        <li><span class="status">In preparation</span> Manuscripts on AI for construction and facility documents. Details will be added once published.</li>
+      </ul>
+      <p class="muted">Citations and DOIs will be added here as papers are accepted.</p>
+    </div>
+    <div>
+      <h3 class="col-title">Sharing research</h3>
+      <p>I run <strong>AI in AEC</strong>, short videos explaining new AI research for people who design and build. Follow along on <a href="https://www.instagram.com/ai.in.aec/">Instagram</a> and <a href="https://www.linkedin.com/company/ai-in-aec">LinkedIn</a>.</p>
+      <h3 class="col-title">Advisors</h3>
+      <ul class="plain">
+        <li>Dr. Ashit Harode, Virginia Tech (PhD)</li>
+        <li>Dr. Khald Aboalayon, Clark University (M.S. capstone)</li>
+      </ul>
+      <p class="muted">Member, American Society of Civil Engineers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ R-102 ASK ============ -->
+<section class="sheet" id="ask" data-sheet="R-102" data-title="Ask this site">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">2</text><text x="22" y="36">R-102</text></svg>
+    <div><h2>Ask this site</h2><p class="sheet-note">A small retrieval demo that runs in your browser</p></div>
+  </header>
+  <p class="prose narrow">My research is about getting answers out of documents with a citation attached. This box does a tiny version of that over my own CV: it scores every passage on this site against your question (BM25, the same ranking idea many search engines start from) and shows the best matches with the sheet they came from. There’s no language model here, so it quotes rather than writes.</p>
+
+  <form class="ask" id="ask-form" autocomplete="off">
+    <label for="ask-input" class="visually-hidden">Your question</label>
+    <input id="ask-input" type="text" placeholder="Try: what tools does he use for RAG?" maxlength="160">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <div class="suggest" id="suggest" aria-label="Example questions">
+    <button type="button">What is his PhD research about?</button>
+    <button type="button">Has he taught before?</button>
+    <button type="button">Experience with Power BI and Tableau</button>
+    <button type="button">Groundwater fluoride thesis</button>
+    <button type="button">Does he play cricket?</button>
+  </div>
+  <ol class="flow" id="flow" aria-hidden="true">
+    <li>Question</li><li>Tokenize</li><li>Score passages</li><li>Rank</li><li>Cite</li>
+  </ol>
+  <div class="answers" id="answers" aria-live="polite"></div>
+</section>
+
+<!-- ============ P-201 PROJECTS ============ -->
+<section class="sheet" id="projects" data-sheet="P-201" data-title="Projects">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">P-201</text></svg>
+    <div><h2>Earlier projects</h2><p class="sheet-note">Each one is a step toward the work above</p></div>
+  </header>
+
+  <div class="projects">
+    <details class="project" open>
+      <summary>
+        <span class="p-title">Fault intelligence and risk prediction</span>
+        <span class="p-meta">M.S. capstone, Clark University, 2023–2024</span>
+      </summary>
+      <div class="p-body">
+        <p>An ensemble of Random Forest, SVM and Naïve Bayes models that predicts software defects on NASA’s MDP datasets with over 95% accuracy, plus a risk dashboard that combines alerts, metrics and change history.</p>
+        <p>The ensemble cut false-positive alerts by 40%. The same pattern, catching the early warning signs and showing them where people already look, carries straight over to construction QA/QC and schedule-risk tracking.</p>
+        <p class="chips"><span>Ensemble ML</span><span>Anomaly detection</span><span>Python</span><span>Dashboards</span></p>
+        <p class="muted">Advisor: Dr. Khald Aboalayon</p>
+      </div>
+    </details>
+    <details class="project">
+      <summary>
+        <span class="p-title">Geeta AI, a grounded conversational assistant</span>
+        <span class="p-meta">Independent research</span>
+      </summary>
+      <div class="p-body">
+        <p>A chatbot that answers questions by retrieving real passages from the Bhagavad Gita instead of inventing them. spaCy and NLTK clean the question, Rasa works out what is being asked, LangChain finds the relevant verses, and an LLM answers from them while keeping track of the conversation.</p>
+        <p>It was my first document-QA agent, and the building blocks are the same ones I now use for specs and contracts.</p>
+        <p class="chips"><span>LLMs</span><span>LangChain</span><span>Rasa</span><span>NLP</span></p>
+      </div>
+    </details>
+    <details class="project">
+      <summary>
+        <span class="p-title">Fluoride in groundwater: mapping and treatment</span>
+        <span class="p-meta">M.Tech thesis, Gautam Buddha University, 2019–2020</span>
+      </summary>
+      <div class="p-body">
+        <p>Above 1.5 mg/L, the WHO limit, fluoride in drinking water damages teeth and bones, and many wells in northern India exceed it. I analyzed groundwater samples to see how levels varied across places and seasons against WHO and BIS standards.</p>
+        <p>I then ran bench-scale trials of adsorption, coagulation and membrane treatment, comparing removal, cost and scalability, and used machine learning to predict the best dose, contact time and pH for different site conditions.</p>
+        <p class="chips"><span>Water quality</span><span>Lab methods</span><span>Machine learning</span></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ T-301 TEACHING ============ -->
+<section class="sheet" id="teaching" data-sheet="T-301" data-title="Teaching">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">T-301</text></svg>
+    <div><h2>Teaching</h2><p class="sheet-note">Teaching the students who couldn’t afford coaching</p></div>
+  </header>
+
+  <div class="two-col">
+    <div class="prose">
+      <h3>Teaching statement</h3>
+      <p>For four and a half years, from my first year of engineering until I finished my master’s, I taught mathematics and physics for free to high school students from low-income families who were preparing for IIT JEE, India’s most competitive engineering entrance exam. Most were the first in their families to aim for engineering, and none could pay for the coaching centres their classmates attended.</p>
+      <p>The best part of any week was watching a student who had been stuck for days suddenly see <em>why</em> a physics problem works. That moment is why I teach, and it is what I try to create in every session, whether I’m explaining Newton’s laws, a SQL join or how a retrieval system decides what to read.</p>
+    </div>
+    <div>
+      <h3 class="col-title">How I teach</h3>
+      <div class="principles" id="principles">
+        <button type="button" class="principle" aria-expanded="false"><span class="pr-title">Understanding before speed</span><span class="pr-body">Exams reward speed, but speed comes from understanding. I teach the idea behind a formula first, then build fluency with practice that gets steadily harder.</span></button>
+        <button type="button" class="principle" aria-expanded="false"><span class="pr-title">Meet students where they are</span><span class="pr-body">Short diagnostic problems show me the real gap, and I plan lessons around it rather than around the syllabus order.</span></button>
+        <button type="button" class="principle" aria-expanded="false"><span class="pr-title">Practice under real conditions</span><span class="pr-body">Timed mock tests followed by a careful walk through every mistake turn anxiety into strategy: what to attempt, what to skip and how to check your work.</span></button>
+        <button type="button" class="principle" aria-expanded="false"><span class="pr-title">Mentoring matters as much as content</span><span class="pr-body">For first-generation students, knowing someone believes they belong is half the battle. I help with study plans, setbacks and choices about what to study next.</span></button>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="col-title">Teaching and mentoring experience</h3>
+  <div class="teach-list">
+    <div class="teach">
+      <h4>Volunteer instructor, mathematics and physics</h4>
+      <p class="t-meta">Free coaching for IIT JEE aspirants, India, 2016–2020</p>
+      <p>One-on-one and small-group sessions across the JEE Main and Advanced syllabus, with lesson plans, problem-solving sessions and mock tests, plus mentoring on study plans and next steps in STEM.</p>
+    </div>
+    <div class="teach">
+      <h4>Campus ambassador, Casio</h4>
+      <p class="t-meta">Gautam Buddha University, 2018–2019</p>
+      <p>Ran workshops and lab demonstrations with faculty and student clubs on solving engineering problems with scientific calculators.</p>
+    </div>
+    <div class="teach">
+      <h4>Joint secretary, Civil Engineering Academic Society</h4>
+      <p class="t-meta">Gautam Buddha University</p>
+      <p>Planned technical events, student seminars and peer-learning activities for the department.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S-401 SCHEDULE ============ -->
+<section class="sheet" id="schedule" data-sheet="S-401" data-title="Experience">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">S-401</text></svg>
+    <div><h2>Experience</h2><p class="sheet-note">Drawn as a project schedule. Select a bar for details, or a skill to see where I used it.</p></div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter the schedule">
+    <button type="button" data-cat="all" aria-pressed="true">Everything</button>
+    <button type="button" data-cat="research" aria-pressed="false"><i class="sw sw-research"></i>Research</button>
+    <button type="button" data-cat="industry" aria-pressed="false"><i class="sw sw-industry"></i>Industry</button>
+    <button type="button" data-cat="education" aria-pressed="false"><i class="sw sw-education"></i>Education</button>
+    <button type="button" data-cat="service" aria-pressed="false"><i class="sw sw-service"></i>Teaching and service</button>
+  </div>
+
+  <div class="gantt-wrap">
+    <div class="gantt" id="gantt"></div>
+  </div>
+  <div class="gantt-detail" id="gantt-detail" aria-live="polite"></div>
+
+  <h3 class="col-title skills-title">Skills</h3>
+  <div class="skills" id="skills"></div>
+</section>
+
+<!-- ============ C-501 CV ============ -->
+<section class="sheet" id="cv" data-sheet="C-501" data-title="CV">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">C-501</text></svg>
+    <div><h2>Curriculum vitae</h2><p class="sheet-note">Highlights, with the full CV below</p></div>
+  </header>
+
+  <div class="two-col cv-row">
+    <div>
+      <h3 class="col-title">Highlights</h3>
+      <ul class="ticks">
+        <li>Building AI tools that answer questions from building documents as a Graduate Research Assistant at Virginia Tech.</li>
+        <li>Five years as a data analyst: cut processing time 40% with automated SSIS pipelines and identified $250K+ in potential annual savings from claims data.</li>
+        <li>Over 95% accuracy and 40% fewer false alarms from an ensemble defect-prediction system.</li>
+        <li>Four and a half years of free math and physics teaching for first-generation students.</li>
+        <li>Ranked under 1,000 of about 500,000 candidates in India’s national engineering entrance exam, and a national-level Under-17 cricketer.</li>
+      </ul>
+      <h3 class="col-title">Education</h3>
+      <ul class="edu">
+        <li><strong>Ph.D., Environmental Design &amp; Planning</strong><span>Virginia Tech, 2026–present</span></li>
+        <li><strong>M.S., Data Analytics</strong><span>Clark University, 2024</span></li>
+        <li><strong>M.Tech., Environmental Engineering</strong><span>Gautam Buddha University, 2020</span></li>
+        <li><strong>B.Tech., Civil Engineering</strong><span>Gautam Buddha University, 2019</span></li>
+      </ul>
+      <h3 class="col-title">Certification</h3>
+      <ul class="edu">
+        <li><strong><a href="https://www.coursera.org/account/accomplishments/verify/9IB39QRH3P4W">Supervised Machine Learning: Regression and Classification</a></strong><span>Stanford University and DeepLearning.AI, Coursera</span></li>
+      </ul>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="files/Harshit_Yadav_CV.pdf" download>Download full CV (PDF)</a>
+        <a class="btn" href="files/Harshit_Yadav_CV.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+      </div>
+    </div>
+    <div class="pdf-frame">
+      <object data="files/Harshit_Yadav_CV.pdf#view=FitH" type="application/pdf" aria-label="Harshit Yadav CV">
+        <p class="pdf-fallback">Your browser can’t show the PDF here. <a href="files/Harshit_Yadav_CV.pdf">Open the CV</a> instead.</p>
+      </object>
+    </div>
+  </div>
+</section>
+
+<!-- ============ G-601 PERSONAL + CONTACT ============ -->
+<section class="sheet" id="contact" data-sheet="G-601" data-title="Personal and contact">
+  <header class="sheet-head">
+    <svg class="bubble" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><line x1="2" y1="22" x2="42" y2="22"/><text x="22" y="17">1</text><text x="22" y="36">G-601</text></svg>
+    <div><h2>Beyond the research</h2><p class="sheet-note">And how to reach me</p></div>
+  </header>
+
+  <div class="two-col">
+    <div class="prose">
+      <p>Cricket has been a constant in my life. I played Under-17 cricket at the national level and later organized a multi-day inter-university tournament, which taught me more about logistics and diplomacy than any course. These days I’m more likely to be watching a match than playing one, but I’ll never turn down a game.</p>
+      <p>I also care about giving back. For five years I volunteered with India’s National Service Scheme, putting in more than 120 hours a year on health, education and environmental drives. It’s a big reason I want my research to reach job sites and building operators, not just journals.</p>
+      <p>Home has been Greater Noida, then Worcester, Massachusetts, and now Blacksburg, Virginia.</p>
+    </div>
+    <div class="contact-card">
+      <h3 class="col-title">Get in touch</h3>
+      <p>I’m glad to talk about internships, industry pilots, research collaborations or anything in AI for the built environment.</p>
+      <div class="email-row">
+        <a href="mailto:harshity@vt.edu" class="email">harshity@vt.edu</a>
+        <button type="button" class="btn btn-small" id="copy-email" data-email="harshity@vt.edu">Copy email</button>
+      </div>
+      <ul class="links">
+        <li><a href="https://github.com/yadavharshit0310">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/company/ai-in-aec">AI in AEC on LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/ai.in.aec/">@ai.in.aec on Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="foot">
+    <p>© 2026 Harshit Yadav. Hand-built and hosted on GitHub Pages.</p>
+  </footer>
+</section>
+</main>
+
+<!-- Title block -->
+<button class="titleblock" id="titleblock" type="button" aria-label="Current sheet. Open the sheet index">
+  <span class="tb-row tb-project"><span class="tb-k">Project</span><span class="tb-v">Portfolio of Harshit Yadav</span></span>
+  <span class="tb-row"><span class="tb-k">Sheet title</span><span class="tb-v" id="tb-title">Cover</span></span>
+  <span class="tb-split">
+    <span class="tb-row"><span class="tb-k">Revised</span><span class="tb-v">Nov 30, 2026</span></span>
+    <span class="tb-row tb-no"><span class="tb-k">Sheet</span><span class="tb-v" id="tb-no">A-001</span></span>
+  </span>
+</button>
+
+<!-- Sheet index (command palette) -->
+<dialog class="palette" id="palette" aria-label="Sheet index">
+  <form method="dialog" class="palette-inner" id="palette-form">
+    <label for="palette-input" class="visually-hidden">Jump to a sheet or action</label>
+    <input id="palette-input" type="text" placeholder="Jump to a sheet or action" autocomplete="off">
+    <ul id="palette-list" role="listbox"></ul>
+    <p class="palette-hint">Arrow keys to move, Enter to open, Esc to close</p>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
